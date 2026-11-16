@@ -43,11 +43,11 @@ table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:
 <p>No treino, a versão inicial vai ao norte três vezes e termina com <code>parada_sem_concluir</code>. O ensaio serve para localizar o próximo problema de programação.</p>
 <h2>Como desenvolver a estratégia</h2>
 <figure><img src="assets/bifurcacao.svg" alt="Esquema de retorno de um beco até a bifurcação"></figure>
-<p>1. Complete <code>direcao_para</code>. Percorra as saídas e compare a célula vizinha de cada direção com a célula de destino.</p>
-<p>2. Mantenha dois registros. <code>visitadas</code> lembra tudo que já foi explorado. <code>caminho</code> guarda só o percurso atual da base até o robô. Teste se o robô consegue voltar um passo após o beco. Quando um circuito oferecer uma saída para uma célula já visitada, preserve o caminho ativo e continue procurando saídas inéditas.</p>
-<p>3. Complete <code>precisa_inspecionar</code>. Verifique se há uma estação na célula atual e se ela já aparece em <code>inspecionadas</code>.</p>
-<p>4. Integre as decisões em <code>Gerenciador.decidir</code>. Pense em qual regra precisa ter prioridade quando viu uma estação nova, quando há saídas inéditas e quando a missão já pode retornar à base.</p>
-<p>Invariante para depurar. Antes de escolher uma ação, o primeiro item de <code>caminho</code> deve ser a base e o último deve ser a célula atual. Ao avançar para uma célula inédita, acrescente o destino. Ao voltar, retire a célula que está deixando. Mantenha as células já visitadas no conjunto. Na volta à base, use a própria lista de passos guardada pelo gerenciador.</p>
+<p>1. Complete <code>direcao_para</code>. Percorra as saídas e compare a célula vizinha de cada direção com o destino. Em seguida, teste se o robô consegue voltar do primeiro beco.</p>
+<p>2. Complete <code>precisa_inspecionar</code>. Verifique se há uma estação na célula atual e se ela já aparece em <code>inspecionadas</code>.</p>
+<p>3. Complete <code>deve_voltar_a_base</code>. Verifique se A e B aparecem na lista de estações inspecionadas.</p>
+<p>Os comentários em cada função descrevem suas entradas e sua saída. A função <code>escolher_saida_nova</code> está pronta como exemplo. Mantenham os nomes e os parâmetros das funções.</p>
+<p>A seção <strong>GERENCIADOR PRONTO</strong> liga as funções ao simulador e guarda as duas formas de memória. <code>visitadas</code> registra todas as células exploradas. <code>caminho</code> registra o percurso ativo da base até o robô. Ao voltar de um beco, o gerenciador encurta o caminho e preserva a memória das células visitadas. Leiam essa seção para acompanhar a execução. Façam as alterações somente nas funções marcadas com TODO.</p>
 <figure><img src="assets/circuito.svg" alt="Exemplo de circuito com uma saída para a base e outra para uma célula inédita"></figure>
 <p>Organizem grupos de 3 ou 4. Alternem quem edita, quem testa e quem lê o registro. Guardem três ensaios, incluindo um beco e uma missão completa, se alcançada. Entreguem o código, os JSONs dos ensaios e uma explicação breve de como o gerenciador evita repetir inspeções e recupera a rota de volta.</p></section><section id="cap1"><h1>Instalação e execução</h1>
 <h2>1. Abra o ambiente</h2>

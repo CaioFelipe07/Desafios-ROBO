@@ -52,12 +52,13 @@ No treino, a versão inicial vai ao norte três vezes e termina com `parada_sem_
 
 ![Esquema de retorno de um beco até a bifurcação](../assets/bifurcacao.svg)
 
-1. Complete `direcao_para`. Percorra as saídas e compare a célula vizinha de cada direção com a célula de destino.
-2. Mantenha dois registros. `visitadas` lembra tudo que já foi explorado. `caminho` guarda só o percurso atual da base até o robô. Teste se o robô consegue voltar um passo após o beco. Quando um circuito oferecer uma saída para uma célula já visitada, preserve o caminho ativo e continue procurando saídas inéditas.
-3. Complete `precisa_inspecionar`. Verifique se há uma estação na célula atual e se ela já aparece em `inspecionadas`.
-4. Integre as decisões em `Gerenciador.decidir`. Pense em qual regra precisa ter prioridade quando viu uma estação nova, quando há saídas inéditas e quando a missão já pode retornar à base.
+1. Complete `direcao_para`. Percorra as saídas e compare a célula vizinha de cada direção com o destino. Em seguida, teste se o robô consegue voltar do primeiro beco.
+2. Complete `precisa_inspecionar`. Verifique se há uma estação na célula atual e se ela já aparece em `inspecionadas`.
+3. Complete `deve_voltar_a_base`. Verifique se A e B aparecem na lista de estações inspecionadas.
 
-Invariante para depurar. Antes de escolher uma ação, o primeiro item de `caminho` deve ser a base e o último deve ser a célula atual. Ao avançar para uma célula inédita, acrescente o destino. Ao voltar, retire a célula que está deixando. Mantenha as células já visitadas no conjunto. Na volta à base, use a própria lista de passos guardada pelo gerenciador.
+Os comentários em cada função descrevem suas entradas e sua saída. A função `escolher_saida_nova` está pronta como exemplo. Mantenham os nomes e os parâmetros das funções.
+
+A seção **GERENCIADOR PRONTO** liga as funções ao simulador e guarda as duas formas de memória. `visitadas` registra todas as células exploradas. `caminho` registra o percurso ativo da base até o robô. Ao voltar de um beco, o gerenciador encurta o caminho e preserva a memória das células visitadas. Leiam essa seção para acompanhar a execução. Façam as alterações somente nas funções marcadas com TODO.
 
 ![Exemplo de circuito com uma saída para a base e outra para uma célula inédita](../assets/circuito.svg)
 
