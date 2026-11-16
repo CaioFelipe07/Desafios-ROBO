@@ -1,0 +1,12 @@
+name: desafio-ronda
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    ports:
+      - "127.0.0.1:6081:6080"
+    volumes:
+      - .:/atividade
+    shm_size: 1gb
+    init: true

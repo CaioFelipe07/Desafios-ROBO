@@ -1,0 +1,90 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ronda de inspeção · alunos</title><style>
+body{font:17px/1.65 system-ui,sans-serif;color:#243244;background:#f3f5f7;margin:0}
+header{background:#123d50;color:white;padding:45px max(6vw,24px)}
+header p{color:#b8ded8}main{max-width:1000px;margin:auto;padding:30px 24px}
+figure{margin:20px 0}figure img{display:block;width:100%;height:auto}nav{display:grid;gap:9px;background:white;padding:24px;border-radius:12px}
+section{background:white;border-radius:12px;padding:28px;margin:24px 0}
+h1,h2,h3{line-height:1.25;color:#123d50}header h1{color:white}
+h1{font-size:30px}h2{font-size:23px;margin-top:32px}h3{font-size:19px}
+a{color:#086e79}pre{background:#152c3c;color:#e4f1ef;padding:18px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}
+code{font-family:ui-monospace,monospace}p code,td code{background:#edf2f5;padding:2px 4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}td{border:1px solid #d9e2e7;padding:10px;vertical-align:top}tr:first-child{background:#eaf3f4;font-weight:bold}
+.item{padding-left:14px;margin:7px 0}@media print{body{background:white;font-size:10pt}header{padding:12px;background:white;color:#123d50}header h1{color:#123d50}header p{color:#243244}nav{display:none}section{padding:0;break-before:page}pre{white-space:pre-wrap;color:#123d50;background:#eee}a{color:inherit}}
+</style><header><p>FUNDAMENTOS DE PROGRAMAÇÃO · GAZEBO + PYTHON</p><h1>Ronda de inspeção · alunos</h1><p>Explore os corredores, encontre duas estações e volte à base</p></header><main><nav><a href="#cap0">Desafio 02 · Ronda de inspeção</a><a href="#cap1">Instalação e execução</a><a href="#cap2">Ficha de experimentação</a></nav><section id="cap0"><h1>Desafio 02 · Ronda de inspeção</h1>
+<p>A missão é sair da base, <strong>encontrar e inspecionar as estações A e B em qualquer ordem</strong> e voltar à base. Vocês conhecem os identificadores das estações. A localização de cada uma será descoberta durante a exploração.</p>
+<p>O robô circular tem duas rodas motrizes e um apoio esférico traseiro. Ele vira e avança entre centros de células vizinhas. A infraestrutura executa esses movimentos no Gazebo. Vocês escrevem a estratégia que escolhe cada ação.</p>
+<figure><img src="assets/robo.svg" alt="Vista superior do robô circular e seus três apoios"></figure>
+<h2>O que o robô sabe</h2>
+<p>O mapa é uma grade de corredores conectados, com bifurcações, becos e circuitos. Um circuito pode levar de volta a uma célula que vocês já visitaram por outro caminho. O programa recebe somente informações da célula atual. As saídas e os identificadores de estação são <strong>sensores didáticos</strong> obtidos do cenário pela infraestrutura. A estação só é anunciada quando o robô chega à célula correspondente.</p>
+<pre><code>{
+    &quot;celula&quot;: (0, 1),
+    &quot;rumo&quot;: &quot;N&quot;,
+    &quot;saidas&quot;: [&quot;N&quot;, &quot;L&quot;, &quot;S&quot;],
+    &quot;estacao&quot;: None,
+    &quot;inspecionadas&quot;: [],
+    &quot;base&quot;: (0, 0),
+}</code></pre>
+<p>Norte soma 1 ao segundo eixo, leste soma 1 ao primeiro, sul subtrai 1 do segundo e oeste subtrai 1 do primeiro. Por exemplo, ir para leste de <code>(0, 1)</code> leva a <code>(1, 1)</code>. A função pronta <code>vizinha(celula, direcao)</code> calcula isso. As direções são fixas no cenário e independem de onde a frente do robô aponta.</p>
+<table>
+<tr><td>Retorno de decidir</td><td>Efeito</td></tr>
+<tr><td>N, L, S ou O</td><td>Gira quando necessário e vai à célula vizinha. Escolha uma direção presente em saidas.</td></tr>
+<tr><td>INSPECIONAR</td><td>Mantém o robô parado por 2 s simulados. A próxima observação já registra a estação.</td></tr>
+<tr><td>ENCERRAR</td><td>Solicita conclusão. Só dá sucesso após as duas inspeções e o retorno à base.</td></tr>
+<tr><td>PARAR</td><td>Encerra a tentativa sem concluir a missão. Útil nos primeiros testes.</td></tr>
+</table>
+<p>A missão deve terminar antes do limite de 360 s simulados e antes de acumular 60 deslocamentos, sem contato físico. No modo grade, o tempo é didático e vale apenas o limite de deslocamentos. As cores no piso ajudam quem observa a simulação. O código não deve ler as coordenadas dos arquivos do mundo, nem seguir uma sequência fixa de direções. A avaliação muda o cenário.</p>
+<h2>Primeiro ensaio</h2>
+<p>Edite apenas <code>alunos/estrategia.py</code>. O código inicial marca a célula atual como visitada, escolhe a primeira saída que leva a uma célula nova e devolve <code>PARAR</code> quando encontra um beco. Rode antes de editar e observe o registro no terminal.</p>
+<pre><code>python3 -m infra.executar --modo grade</code></pre>
+<p>No Windows, em uma instalação local de Python, você pode usar <code>py -3</code> no lugar de <code>python3</code>. No Docker, na pasta que contém <code>compose.yaml</code>, use:</p>
+<pre><code>docker compose exec sim bash scripts/executar.sh --modo grade</code></pre>
+<p>No treino, a versão inicial vai ao norte três vezes e termina com <code>parada_sem_concluir</code>. O ensaio serve para localizar o próximo problema de programação.</p>
+<h2>Como desenvolver a estratégia</h2>
+<figure><img src="assets/bifurcacao.svg" alt="Esquema de retorno de um beco até a bifurcação"></figure>
+<p>1. Complete <code>direcao_para</code>. Percorra as saídas e compare a célula vizinha de cada direção com a célula de destino.</p>
+<p>2. Mantenha dois registros. <code>visitadas</code> lembra tudo que já foi explorado. <code>caminho</code> guarda só o percurso atual da base até o robô. Teste se o robô consegue voltar um passo após o beco. Quando um circuito oferecer uma saída para uma célula já visitada, preserve o caminho ativo e continue procurando saídas inéditas.</p>
+<p>3. Complete <code>precisa_inspecionar</code>. Verifique se há uma estação na célula atual e se ela já aparece em <code>inspecionadas</code>.</p>
+<p>4. Integre as decisões em <code>Gerenciador.decidir</code>. Pense em qual regra precisa ter prioridade quando viu uma estação nova, quando há saídas inéditas e quando a missão já pode retornar à base.</p>
+<p>Invariante para depurar. Antes de escolher uma ação, o primeiro item de <code>caminho</code> deve ser a base e o último deve ser a célula atual. Ao avançar para uma célula inédita, acrescente o destino. Ao voltar, retire a célula que está deixando. Mantenha as células já visitadas no conjunto. Na volta à base, use a própria lista de passos guardada pelo gerenciador.</p>
+<figure><img src="assets/circuito.svg" alt="Exemplo de circuito com uma saída para a base e outra para uma célula inédita"></figure>
+<p>Organizem grupos de 3 ou 4. Alternem quem edita, quem testa e quem lê o registro. Guardem três ensaios, incluindo um beco e uma missão completa, se alcançada. Entreguem o código, os JSONs dos ensaios e uma explicação breve de como o gerenciador evita repetir inspeções e recupera a rota de volta.</p></section><section id="cap1"><h1>Instalação e execução</h1>
+<h2>1. Abra o ambiente</h2>
+<p>Use o Docker Desktop já preparado no desafio anterior. Extraia este pacote em uma pasta própria. Abra dois terminais na pasta que contém <code>compose.yaml</code>. No primeiro terminal:</p>
+<pre><code>docker compose up -d --build
+docker compose ps</code></pre>
+<p>O primeiro preparo baixa a imagem e pode demorar. O pacote usa a arquitetura nativa do computador. Em sessões posteriores, basta <code>docker compose up -d</code>. O navegador mostra a tela local do ambiente.</p>
+<h2>2. Abra o Gazebo</h2>
+<p>No terminal A:</p>
+<pre><code>docker compose exec sim bash scripts/iniciar.sh</code></pre>
+<p>Abra <a href="http://localhost:6081/vnc.html?autoconnect=true&amp;resize=scale">a tela da ronda</a>. O desafio usa a porta <strong>6081</strong>. A base é verde, A é amarela e B é roxa. Procure o modelo <code>ronda</code> na árvore de entidades. Confira Play se o tempo simulado estiver parado.</p>
+<h2>3. Execute o código</h2>
+<p>No terminal B, na mesma pasta:</p>
+<pre><code>docker compose exec sim bash scripts/executar.sh --saida resultados/ensaio-01.json</code></pre>
+<p>Cada linha mostra célula, saídas locais, estação e ação. O JSON inclui o histórico e o estado final. Escolha um nome novo para preservar registros anteriores. O robô pode levar alguns segundos para concluir cada giro e deslocamento.</p>
+<p>Para repetir no Gazebo, encerre o controlador no terminal B e feche o mundo no terminal A com Ctrl+C. Abra o cenário novamente e depois rode a estratégia. Use um único controlador por vez. Se o controlador parar de responder, pause o Gazebo e feche o cenário antes de iniciar outra tentativa.</p>
+<h2>4. Diagnóstico</h2>
+<table>
+<tr><td>Sintoma</td><td>O que conferir</td></tr>
+<tr><td>Docker não conecta</td><td>Abra Docker Desktop e aguarde o mecanismo iniciar.</td></tr>
+<tr><td>Navegador sem cenário</td><td>Confira a porta 6081 e se iniciar.sh está em execução.</td></tr>
+<tr><td>Sem pose recente</td><td>Confira Play, o terminal A e o mundo escolhido.</td></tr>
+<tr><td>ação inválida</td><td>Confira se o retorno é uma string do contrato e se a direção está em saidas.</td></tr>
+<tr><td>parada_sem_concluir</td><td>Confira a última observação. É esperado no primeiro beco com o código inicial.</td></tr>
+<tr><td>erro de movimento ou contato</td><td>Guarde o JSON e as mensagens do Gazebo. Repita em um mundo recém-aberto e compare com o modo grade.</td></tr>
+</table>
+<p>Para encerrar o ambiente depois de fechar os programas, execute <code>docker compose down</code>. Resultados e alterações ficam na pasta do computador.</p></section><section id="cap2"><h1>Ficha de experimentação</h1>
+<p><strong>Grupo:</strong> ____________________   <strong>Integrantes:</strong> ____________________</p>
+<p>Antes de executar, indiquem a saída que esperam na primeira bifurcação. Descrevam o que o robô deverá fazer quando encontrar um beco.</p>
+<table>
+<tr><td>Ensaio</td><td>Hipótese ou alteração</td><td>Última ação e resultado</td><td>Nome do JSON</td></tr>
+<tr><td>1</td><td>Código inicial</td><td></td><td></td></tr>
+<tr><td>2</td><td>Retorno do beco</td><td></td><td></td></tr>
+<tr><td>3</td><td>Inspeções e retorno à base</td><td></td><td></td></tr>
+</table>
+<p>1. Em que momento o conjunto de visitadas cresce e em que momento a lista do caminho diminui?</p>
+<p>2. O que muda na próxima observação depois de uma inspeção?</p>
+<p>3. Como a estratégia distingue retornar de explorar?</p>
+<p>4. Como o programa evita percorrer o mesmo circuito repetidamente?</p>
+<p>5. Que teste mostraria que a estratégia funciona quando as estações mudam de lugar?</p></section></main></html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">A volta ao cruzamento libera um segundo corredor</title>
+<desc id="descricao">Da base o robô sobe até a bifurcação, tenta o ramo norte, acha um beco e volta. Então pode seguir a leste.</desc>
+<defs><marker id="seta" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="context-stroke"/></marker></defs>
+<rect width="840" height="290" rx="16" fill="#f3f6fa"/>
+<g font-family="system-ui,sans-serif" fill="#18324f">
+<path d="M190 216V61 M190 139H358" stroke="#b5c7dc" stroke-width="23" fill="none"/>
+<path d="M168 196V78" stroke="#2452a0" stroke-width="3" marker-end="url(#seta)"/>
+<path d="M216 81V121" stroke="#ab5130" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<path d="M220 163H331" stroke="#2452a0" stroke-width="3" marker-end="url(#seta)"/>
+<g stroke="#fff" stroke-width="3"><circle cx="190" cy="216" r="16" fill="#27824a"/><circle cx="190" cy="139" r="16" fill="#2452a0"/><circle cx="190" cy="61" r="16" fill="#ab5130"/><circle cx="358" cy="139" r="16" fill="#2452a0"/></g>
+<text x="142" y="244" font-size="19">Base</text><text x="227" y="65" font-size="19">Beco</text><text x="222" y="134" font-size="19">Bifurcação</text><text x="283" y="191" font-size="18">Saída a explorar</text>
+<text x="442" y="71" font-size="24" font-weight="bold">Quando as saídas novas acabam</text>
+<text x="442" y="116" font-size="19">1. Consulte a célula anterior no caminho.</text>
+<text x="442" y="157" font-size="19">2. Volte à bifurcação e revise as saídas.</text>
+<text x="442" y="198" font-size="19">3. Tente a saída ainda não visitada.</text>
+<text x="442" y="245" font-size="16">Esquema de exemplo, sem posições de estações.</text>
+</g></svg>

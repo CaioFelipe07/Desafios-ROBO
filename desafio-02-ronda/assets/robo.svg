@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" role="img" aria-labelledby="titulo">
+<title id="titulo">Robô circular visto de cima com três pontos de apoio</title>
+<rect width="840" height="290" rx="16" fill="#f3f6fa"/>
+<g font-family="system-ui,sans-serif" fill="#18324f">
+<circle cx="200" cy="143" r="102" fill="#d7e7fa" stroke="#2452a0" stroke-width="4"/>
+<path d="M228 143h51m-13-10 13 10-13 10" stroke="#2452a0" stroke-width="4" fill="none"/>
+<rect x="169" y="66" width="63" height="17" rx="3" fill="#233448"/>
+<rect x="169" y="203" width="63" height="17" rx="3" fill="#233448"/>
+<circle cx="127" cy="143" r="13" fill="#b65735"/>
+<path d="M232 74H402M232 212H402M113 143H47V251H402" stroke="#6f839c" stroke-width="2" fill="none"/>
+<text x="418" y="81" font-size="23">1. Roda motriz esquerda</text>
+<text x="418" y="142" font-size="22">A seta indica a frente.</text>
+<text x="418" y="220" font-size="23">2. Roda motriz direita</text>
+<text x="418" y="260" font-size="23">3. Apoio esférico traseiro</text>
+</g></svg>

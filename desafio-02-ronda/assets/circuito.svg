@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 258" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Uma passagem livre pode levar a uma célula já visitada</title>
+<desc id="descricao">Quatro células formam um circuito. O percurso passou da base por duas células até chegar ao robô. Há uma saída para uma célula visitada e outra para uma célula inédita.</desc>
+<rect width="840" height="258" rx="16" fill="#f3f6fa"/>
+<g font-family="system-ui,sans-serif" fill="#18324f">
+<path d="M116 194V65H272V194H116M272 194H395" fill="none" stroke="#bacbe0" stroke-width="18"/>
+<path d="M116 194V65H272V194" fill="none" stroke="#2452a0" stroke-width="4"/>
+<path d="M253 194H134" fill="none" stroke="#a74930" stroke-width="5" stroke-dasharray="8 6"/>
+<g stroke="#fff" stroke-width="3"><circle cx="116" cy="194" r="15" fill="#27824a"/><circle cx="116" cy="65" r="15" fill="#2452a0"/><circle cx="272" cy="65" r="15" fill="#2452a0"/><circle cx="272" cy="194" r="15" fill="#2452a0"/><circle cx="395" cy="194" r="15" fill="#fff" stroke="#2452a0"/></g>
+<text x="91" y="228" font-size="19">Base</text><text x="237" y="228" font-size="19">Robô</text><text x="361" y="228" font-size="19">Inédita</text>
+<text x="452" y="76" font-size="24" font-weight="bold">Duas saídas livres</text>
+<text x="452" y="122" font-size="20">Oeste leva de volta à base.</text>
+<text x="452" y="160" font-size="20">Leste leva a uma célula inédita.</text>
+<text x="452" y="208" font-size="17">Qual saída explorar enquanto faltam estações?</text>
+</g>
+</svg>
