@@ -1,0 +1,108 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrega aérea · alunos</title><style>
+body{font:17px/1.65 system-ui,sans-serif;color:#243244;background:#f3f5f7;margin:0}
+header{background:#123d50;color:white;padding:45px max(6vw,24px)}
+header p{color:#b8ded8}main{max-width:1000px;margin:auto;padding:30px 24px}
+figure{margin:20px 0}figure img{display:block;width:100%;height:auto}nav{display:grid;gap:9px;background:white;padding:24px;border-radius:12px}
+section{background:white;border-radius:12px;padding:28px;margin:24px 0}
+h1,h2,h3{line-height:1.25;color:#123d50}header h1{color:white}
+h1{font-size:30px}h2{font-size:23px;margin-top:32px}h3{font-size:19px}
+a{color:#086e79}pre{background:#152c3c;color:#e4f1ef;padding:18px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}
+code{font-family:ui-monospace,monospace}p code,td code{background:#edf2f5;padding:2px 4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}td{border:1px solid #d9e2e7;padding:10px;vertical-align:top}tr:first-child{background:#eaf3f4;font-weight:bold}
+.item{padding-left:14px;margin:7px 0}@media print{body{background:white;font-size:10pt}header{padding:12px;background:white;color:#123d50}header h1{color:#123d50}header p{color:#243244}nav{display:none}section{padding:0;break-before:page}pre{white-space:pre-wrap;color:#123d50;background:#eee}a{color:inherit}}
+</style><header><p>FUNDAMENTOS DE PROGRAMAÇÃO · GAZEBO + PYTHON</p><h1>Entrega aérea · alunos</h1><p>Decole, navegue até o destino, estabilize e pouse</p></header><main><nav><a href="#cap0">Desafio 03 · Entrega aérea</a><a href="#cap1">Instalação e execução</a><a href="#cap2">Ficha de experimentação · Entrega aérea</a></nav><section id="cap0"><h1>Desafio 03 · Entrega aérea</h1>
+<p>A missão é decolar, navegar até uma área de entrega conhecida, permanecer sobre ela por dois segundos e pousar. O drone leva uma carga representada pela caixa amarela. A entrega é concluída com o pouso na área verde.</p>
+<p>Este desafio pode ser desenvolvido em uma sessão de 60 a 80 minutos, com o ambiente já preparado. Vocês completam três funções Python. O gerenciador fornecido coordena as etapas e guarda a memória da missão.</p>
+<figure><img src="assets/missao.svg" alt="As etapas da entrega aérea"></figure>
+<h2>A missão em números</h2>
+<table>
+<tr><td>Etapa</td><td>Condição</td></tr>
+<tr><td>Decolagem</td><td>Subir até 1,20 m acima da posição de pouso.</td></tr>
+<tr><td>Navegação</td><td>Aproximar-se do destino informado, mantendo a altura.</td></tr>
+<tr><td>Estabilização</td><td>Ficar a até 8 cm do alvo em cada eixo, com velocidades de até 0,08 m/s por eixo, durante 2 s simulados consecutivos.</td></tr>
+<tr><td>Pouso</td><td>Terminar com os motores desarmados, a até 12 cm do destino em x e y, altura de até 4 cm e velocidades de até 0,06 m/s. O avaliador confirma essas condições durante 1 s.</td></tr>
+<tr><td>Prazo da missão</td><td>Concluir em até 90 s de simulação.</td></tr>
+</table>
+<p>A altura zero corresponde ao drone apoiado no piso. No treino, o destino é (1.5, 1.0). Os eixos são fixos no cenário. x e y representam deslocamentos horizontais e z cresce para cima. O avaliador encerra tentativas que saem da faixa de -4 a +4 m em x ou y, ultrapassam 2,5 m de altura ou produzem contato do corpo do drone com o piso.</p>
+<p>A estabilização do equilíbrio e o acionamento das hélices estão preparados. O programa do grupo decide as velocidades de deslocamento. O Gazebo aplica as forças dos motores e calcula o voo. O cenário é aberto, com um único destino por tentativa.</p>
+<h2>As três funções</h2>
+<p>Editem somente os TODOs de <code>alunos/estrategia.py</code>. Os comentários de cada função documentam entrada, saída e unidades.</p>
+<table>
+<tr><td>Função</td><td>Entrada</td><td>Saída</td></tr>
+<tr><td>controlar_altura</td><td>Altura atual e desejada</td><td>vz entre -0.35 e +0.35 m/s</td></tr>
+<tr><td>controlar_posicao</td><td>Posição atual (x, y) e destino (x, y)</td><td>Tupla (vx, vy), cada componente entre -0.50 e +0.50 m/s</td></tr>
+<tr><td>chegou_ao_destino</td><td>Posição atual (x, y, z), alvo (x, y, z) e tolerância</td><td>True se todos os eixos estão dentro da tolerância, ou False</td></tr>
+</table>
+<p>O gerenciador chama as funções a cada nova leitura. Ele usa o mesmo controle de altura para subir, manter o voo e descer. A função de posição horizontal também permanece ativa durante o pouso. Quando o drone fica muito perto do piso e do destino, o gerenciador desarma os motores. O avaliador confirma a parada.</p>
+<figure><img src="assets/eixos.svg" alt="Os sinais dos eixos orientam o controle"></figure>
+<h2>Um começo para o algoritmo</h2>
+<p>Comecem calculando a diferença entre o valor desejado e o atual.</p>
+<pre><code>erro = altura_desejada - altura_atual</code></pre>
+<p>Um erro positivo indica a necessidade de subir. Um erro negativo indica a necessidade de descer. Pensem no que retornar quando esse erro estiver próximo de zero e como manter o comando dentro do limite permitido.</p>
+<p>Façam o mesmo raciocínio separadamente para x e y. Para verificar a chegada, usem o valor absoluto da diferença em cada um dos três eixos. A tolerância é um parâmetro, pois o gerenciador usa faixas diferentes em cada etapa.</p>
+<p>Usem os valores de destino recebidos. Os cenários de avaliação incluem posições negativas e outras distâncias.</p>
+<h2>Desenvolvimento em três passos</h2>
+<p>1. Completem o controle de altura e confiram os sinais para subir e descer.</p>
+<p>2. Completem o controle horizontal e testem destinos em lados diferentes da base.</p>
+<p>3. Completem o teste de chegada e executem a missão inteira.</p>
+<p>O código inicial retorna velocidades zero e informa que ainda não chegou. Por isso ele não conclui a decolagem e termina por tempo. A função <code>decidir</code> já vem pronta na seção GERENCIADOR e deve ser usada como fornecida.</p>
+<h2>Dois modos de experimentar</h2>
+<p>O modo matemático usa um modelo simplificado de posição e velocidade e termina rapidamente. Ele serve para conferir sinais, limites, tolerâncias e a sequência das etapas. No Gazebo, as forças das hélices, a gravidade e a inércia participam do movimento.</p>
+<p>Na pasta do pacote, com Python 3.9 ou superior:</p>
+<pre><code>python3 -m alunos.testar_funcoes
+python3 -m infra.executar --modo matematico</code></pre>
+<p>No Windows com Python instalado, <code>py -3</code> pode substituir <code>python3</code>. Também é possível executar os testes usando o Python do contêiner, conforme o próximo capítulo.</p>
+<h2>Trabalho do grupo</h2>
+<p>Trabalhem em grupos de 3 ou 4 e guardem dois ensaios com alterações identificadas. Entreguem <code>estrategia.py</code>, os JSONs/CSVs dos ensaios e uma explicação breve de como escolheram a velocidade e verificaram a chegada. Todos devem conseguir explicar uma das funções. O professor informará o prazo e o canal de entrega.</p></section><section id="cap1"><h1>Instalação e execução</h1>
+<h2>Abrir o ambiente</h2>
+<p>Extraia o pacote em uma pasta própria. Abra Docker Desktop e aguarde o mecanismo iniciar. Abra um terminal na pasta que contém <code>compose.yaml</code>.</p>
+<pre><code>docker compose up -d --build</code></pre>
+<p>O pacote usa Gazebo Harmonic e a arquitetura nativa do computador. A primeira construção exige internet e pode demorar. Nas sessões seguintes, use <code>docker compose up -d</code>.</p>
+<p>A tela deste desafio usa a porta <strong>6082</strong>. O compartilhamento da pasta permite editar <code>alunos/estrategia.py</code> no editor do seu computador. Salve o arquivo e reinicie o executor para carregar a alteração.</p>
+<h2>Conferir as funções</h2>
+<p>Com o serviço sim ativo, execute:</p>
+<pre><code>docker compose exec sim python3 -m alunos.testar_funcoes
+docker compose exec sim bash scripts/executar.sh --modo matematico</code></pre>
+<p>Esses comandos funcionam antes de abrir o cenário. O teste de funções mostra entradas e saídas escolhidas. O modo matemático executa a missão com as mesmas funções e o mesmo gerenciador.</p>
+<h2>Abrir o Gazebo</h2>
+<p>No terminal A:</p>
+<pre><code>docker compose exec sim bash scripts/iniciar.sh</code></pre>
+<p>No navegador, abra <a href="http://localhost:6082/vnc.html?autoconnect=true&amp;resize=scale">a tela da entrega aérea</a>. Localize a base azul, o drone e a área verde. A carga é a caixa amarela sobre o corpo. Confira Play no canto inferior esquerdo. O terminal A permanece ocupado com o Gazebo aberto.</p>
+<h2>Executar no simulador</h2>
+<p>Abra um terminal B na mesma pasta:</p>
+<pre><code>docker compose exec sim bash scripts/executar.sh --saida resultados/ensaio-01.json</code></pre>
+<p>O terminal informa as mudanças de etapa e a posição. O JSON resume o resultado. O CSV registra as posições, a etapa e os comandos durante o ensaio. Para preservar registros, mude o nome final para ensaio-02.json na execução seguinte.</p>
+<h2>Recomeçar</h2>
+<p>1. Encerre o executor com Ctrl+C no terminal B.</p>
+<p>2. Feche o Gazebo com Ctrl+C no terminal A.</p>
+<p>3. Abra novamente o cenário e aguarde a posição inicial.</p>
+<p>4. Confira Play e execute o controlador no terminal B.</p>
+<p>Use um controlador por vez. O executor pede velocidade zero ao encerrar uma tentativa interrompida. Um drone no ar pode continuar pairando até você fechar o mundo. Pause ou feche o Gazebo se precisar interromper imediatamente o movimento.</p>
+<p>Ao encerrar a sessão, feche os programas e execute <code>docker compose down</code>. Se a tela não reabrir em uma sessão posterior, recrie o contêiner com <code>docker compose up -d --force-recreate sim</code>. Os arquivos e resultados salvos na pasta compartilhada permanecem no computador.</p>
+<h2>Diagnóstico</h2>
+<table>
+<tr><td>Sintoma</td><td>O que conferir</td></tr>
+<tr><td>Docker não conecta</td><td>Docker Desktop deve estar aberto e iniciado.</td></tr>
+<tr><td>Navegador sem cenário</td><td>Confira a porta 6082 e a execução de iniciar.sh.</td></tr>
+<tr><td>Sem pose recente</td><td>Confira o mundo escolhido e Play.</td></tr>
+<tr><td>Drone não sobe</td><td>Confira o sinal de vz e se a função ainda retorna zero.</td></tr>
+<tr><td>Drone vai para o lado errado</td><td>Calcule desejado menos atual em cada eixo.</td></tr>
+<tr><td>Velocidade inválida</td><td>Confira os limites, o tipo numérico e a tupla do controle horizontal.</td></tr>
+<tr><td>pouso_antecipado</td><td>Confira se chegou_ao_destino respeita todos os eixos e a tolerância recebida.</td></tr>
+<tr><td>tempo_esgotado</td><td>Use o CSV para identificar a etapa em que a missão ficou.</td></tr>
+</table>
+<p>Problemas de ambiente devem ser diagnosticados antes de avaliar a estratégia. Ao pedir ajuda, envie o comando, a mensagem completa, o sistema do computador e o arquivo JSON do ensaio.</p></section><section id="cap2"><h1>Ficha de experimentação · Entrega aérea</h1>
+<p><strong>Grupo</strong> ____________________  <strong>Integrantes</strong> ____________________</p>
+<p>Antes de executar, prevejam o sinal do retorno vertical quando o drone estiver acima da altura desejada. Expliquem os sinais de vx e vy quando o destino estiver em x negativo e y positivo.</p>
+<table>
+<tr><td>Ensaio</td><td>Hipótese ou alteração</td><td>Modo</td><td>Última etapa e resultado</td><td>Nome dos arquivos</td></tr>
+<tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>1. Como o controle reduz a velocidade ao se aproximar do alvo?</p>
+<p>2. A função de chegada verifica x, y e z?</p>
+<p>3. O que aconteceu durante os dois segundos de estabilização?</p>
+<p>4. Qual alteração vocês fizeram e qual efeito observaram?</p>
+<p>Guardem os arquivos estrategia.py, JSON e CSV. Identifiquem uma decisão que cada integrante consegue explicar.</p></section></main></html>
