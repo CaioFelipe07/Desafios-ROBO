@@ -1,0 +1,91 @@
+<?xml version="1.0"?><sdf version="1.10"><world name="entrega">
+<physics name="passo" type="ignored"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor></physics>
+<gravity>0 0 -9.8</gravity>
+<scene><ambient>0.7 0.7 0.7 1</ambient><shadows>false</shadows></scene>
+<light name="sol" type="directional"><direction>-0.4 0.2 -1</direction><diffuse>0.8 0.8 0.8 1</diffuse><cast_shadows>false</cast_shadows></light>
+<plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/><plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/><plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/><plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/><model name="piso"><static>true</static><pose>0 0 -0.05 0 0 0</pose><link name="link"><collision name="solido"><geometry><box><size>12 12 0.10</size></box></geometry></collision><visual name="visual"><geometry><box><size>12 12 0.10</size></box></geometry><material><ambient>0.78 0.80 0.84 1</ambient><diffuse>0.78 0.80 0.84 1</diffuse></material></visual></link></model><model name="base"><static>true</static><pose>0 0 0.001 0 0 0</pose><link name="link"><visual name="visual"><geometry><box><size>0.9 0.9 0.002</size></box></geometry><material><ambient>0.10 0.35 0.8 1</ambient><diffuse>0.10 0.35 0.8 1</diffuse></material></visual></link></model><model name="entrega"><static>true</static><pose>1.5 1.0 0.002 0 0 0</pose><link name="link"><visual name="visual"><geometry><box><size>0.9 0.9 0.003</size></box></geometry><material><ambient>0.16 0.65 0.3 1</ambient><diffuse>0.16 0.65 0.3 1</diffuse></material></visual></link></model><model name="drone"><pose>0 0 0.12 0 0 0</pose>
+<link name="corpo">
+<inertial><mass>1</mass><inertia><ixx>0.02</ixx><iyy>0.02</iyy><izz>0.04</izz></inertia></inertial>
+<collision name="corpo"><geometry><box><size>0.24 0.18 0.08</size></box></geometry></collision>
+<visual name="corpo"><geometry><box><size>0.24 0.18 0.08</size></box></geometry>
+<material><ambient>0.04 0.3 0.8 1</ambient><diffuse>0.04 0.3 0.8 1</diffuse></material></visual>
+<visual name="carga"><pose>0 0 0.06 0 0 0</pose><geometry><box><size>0.12 0.10 0.04</size></box></geometry>
+<material><ambient>0.98 0.67 0.15 1</ambient><diffuse>0.98 0.67 0.15 1</diffuse></material></visual>
+<sensor name="contato" type="contact"><contact><collision>corpo</collision><topic>/entrega/contato</topic></contact></sensor>
+<visual name="braco0"><pose>0.11 -0.11 0 0 0 -0.785398</pose>
+<geometry><box><size>0.62 0.025 0.025</size></box></geometry><material><ambient>0.15 0.17 0.20 1</ambient></material></visual>
+<collision name="pe0"><pose>0.22 -0.22 -0.095 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry></collision>
+<visual name="pe0"><pose>0.22 -0.22 -0.075 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.09</length></cylinder></geometry></visual><visual name="braco1"><pose>-0.11 0.11 0 0 0 -0.785398</pose>
+<geometry><box><size>0.62 0.025 0.025</size></box></geometry><material><ambient>0.15 0.17 0.20 1</ambient></material></visual>
+<collision name="pe1"><pose>-0.22 0.22 -0.095 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry></collision>
+<visual name="pe1"><pose>-0.22 0.22 -0.075 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.09</length></cylinder></geometry></visual><visual name="braco2"><pose>0.11 0.11 0 0 0 0.785398</pose>
+<geometry><box><size>0.62 0.025 0.025</size></box></geometry><material><ambient>0.15 0.17 0.20 1</ambient></material></visual>
+<collision name="pe2"><pose>0.22 0.22 -0.095 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry></collision>
+<visual name="pe2"><pose>0.22 0.22 -0.075 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.09</length></cylinder></geometry></visual><visual name="braco3"><pose>-0.11 -0.11 0 0 0 0.785398</pose>
+<geometry><box><size>0.62 0.025 0.025</size></box></geometry><material><ambient>0.15 0.17 0.20 1</ambient></material></visual>
+<collision name="pe3"><pose>-0.22 -0.22 -0.095 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry></collision>
+<visual name="pe3"><pose>-0.22 -0.22 -0.075 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.09</length></cylinder></geometry></visual></link><link name="rotor0"><pose>0.22 -0.22 0.04 0 0 0</pose>
+<inertial><mass>0.005</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00002</izz></inertia></inertial>
+<visual name="helice"><geometry><box><size>0.20 0.035 0.006</size></box></geometry><material><ambient>0.9 0.25 0.13 1</ambient></material></visual>
+</link>
+<joint name="eixo0" type="revolute"><parent>corpo</parent><child>rotor0</child>
+<axis><xyz>0 0 1</xyz></axis></joint>
+<plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+<robotNamespace>entrega</robotNamespace><jointName>eixo0</jointName><linkName>rotor0</linkName>
+<turningDirection>ccw</turningDirection>
+<timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown>
+<maxRotVelocity>900</maxRotVelocity><motorConstant>0.00001</motorConstant><momentConstant>0.016</momentConstant>
+<commandSubTopic>motor_speed</commandSubTopic><actuator_number>0</actuator_number>
+<rotorDragCoefficient>0.00008</rotorDragCoefficient><rollingMomentCoefficient>0.000001</rollingMomentCoefficient>
+<motorSpeedPubTopic>rotor_vel/0</motorSpeedPubTopic><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType>
+</plugin><link name="rotor1"><pose>-0.22 0.22 0.04 0 0 0</pose>
+<inertial><mass>0.005</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00002</izz></inertia></inertial>
+<visual name="helice"><geometry><box><size>0.20 0.035 0.006</size></box></geometry><material><ambient>0.14 0.2 0.3 1</ambient></material></visual>
+</link>
+<joint name="eixo1" type="revolute"><parent>corpo</parent><child>rotor1</child>
+<axis><xyz>0 0 1</xyz></axis></joint>
+<plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+<robotNamespace>entrega</robotNamespace><jointName>eixo1</jointName><linkName>rotor1</linkName>
+<turningDirection>ccw</turningDirection>
+<timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown>
+<maxRotVelocity>900</maxRotVelocity><motorConstant>0.00001</motorConstant><momentConstant>0.016</momentConstant>
+<commandSubTopic>motor_speed</commandSubTopic><actuator_number>1</actuator_number>
+<rotorDragCoefficient>0.00008</rotorDragCoefficient><rollingMomentCoefficient>0.000001</rollingMomentCoefficient>
+<motorSpeedPubTopic>rotor_vel/1</motorSpeedPubTopic><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType>
+</plugin><link name="rotor2"><pose>0.22 0.22 0.04 0 0 0</pose>
+<inertial><mass>0.005</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00002</izz></inertia></inertial>
+<visual name="helice"><geometry><box><size>0.20 0.035 0.006</size></box></geometry><material><ambient>0.9 0.25 0.13 1</ambient></material></visual>
+</link>
+<joint name="eixo2" type="revolute"><parent>corpo</parent><child>rotor2</child>
+<axis><xyz>0 0 1</xyz></axis></joint>
+<plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+<robotNamespace>entrega</robotNamespace><jointName>eixo2</jointName><linkName>rotor2</linkName>
+<turningDirection>cw</turningDirection>
+<timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown>
+<maxRotVelocity>900</maxRotVelocity><motorConstant>0.00001</motorConstant><momentConstant>0.016</momentConstant>
+<commandSubTopic>motor_speed</commandSubTopic><actuator_number>2</actuator_number>
+<rotorDragCoefficient>0.00008</rotorDragCoefficient><rollingMomentCoefficient>0.000001</rollingMomentCoefficient>
+<motorSpeedPubTopic>rotor_vel/2</motorSpeedPubTopic><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType>
+</plugin><link name="rotor3"><pose>-0.22 -0.22 0.04 0 0 0</pose>
+<inertial><mass>0.005</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00002</izz></inertia></inertial>
+<visual name="helice"><geometry><box><size>0.20 0.035 0.006</size></box></geometry><material><ambient>0.14 0.2 0.3 1</ambient></material></visual>
+</link>
+<joint name="eixo3" type="revolute"><parent>corpo</parent><child>rotor3</child>
+<axis><xyz>0 0 1</xyz></axis></joint>
+<plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+<robotNamespace>entrega</robotNamespace><jointName>eixo3</jointName><linkName>rotor3</linkName>
+<turningDirection>cw</turningDirection>
+<timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown>
+<maxRotVelocity>900</maxRotVelocity><motorConstant>0.00001</motorConstant><momentConstant>0.016</momentConstant>
+<commandSubTopic>motor_speed</commandSubTopic><actuator_number>3</actuator_number>
+<rotorDragCoefficient>0.00008</rotorDragCoefficient><rollingMomentCoefficient>0.000001</rollingMomentCoefficient>
+<motorSpeedPubTopic>rotor_vel/3</motorSpeedPubTopic><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType>
+</plugin><plugin filename="gz-sim-multicopter-control-system" name="gz::sim::systems::MulticopterVelocityControl">
+<robotNamespace>entrega</robotNamespace><commandSubTopic>cmd_vel</commandSubTopic><enableSubTopic>enable</enableSubTopic>
+<comLinkName>corpo</comLinkName><velocityGain>4 4 6</velocityGain><attitudeGain>4 4 2</attitudeGain>
+<angularRateGain>0.7 0.7 0.7</angularRateGain><maximumLinearAcceleration>1 1 1</maximumLinearAcceleration>
+<maximumLinearVelocity>0.8 0.8 0.6</maximumLinearVelocity>
+<rotorConfiguration><rotor><jointName>eixo0</jointName><forceConstant>0.00001</forceConstant><momentConstant>0.016</momentConstant><direction>1</direction></rotor><rotor><jointName>eixo1</jointName><forceConstant>0.00001</forceConstant><momentConstant>0.016</momentConstant><direction>1</direction></rotor><rotor><jointName>eixo2</jointName><forceConstant>0.00001</forceConstant><momentConstant>0.016</momentConstant><direction>-1</direction></rotor><rotor><jointName>eixo3</jointName><forceConstant>0.00001</forceConstant><momentConstant>0.016</momentConstant><direction>-1</direction></rotor></rotorConfiguration></plugin>
+<plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+<dimensions>3</dimensions><odom_topic>/entrega/pose</odom_topic><odom_publish_frequency>40</odom_publish_frequency></plugin>
+</model></world></sdf>

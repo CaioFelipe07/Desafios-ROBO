@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 295" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Os sinais do erro indicam a direção do movimento</title>
+<desc id="descricao">No plano horizontal, x cresce para a direita e y para cima. O drone está na origem e o destino está em x positivo e y negativo.</desc>
+<defs><marker id="seta" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="context-stroke"/></marker></defs>
+<rect width="940" height="295" rx="14" fill="#f3f6fa"/>
+<g font-family="system-ui,sans-serif" fill="#18324f">
+<path d="M65 132H418 M165 260V25" stroke="#657d98" stroke-width="2" marker-end="url(#seta)"/>
+<text x="422" y="139" font-size="23">+x</text><text x="175" y="39" font-size="23">+y</text>
+<circle cx="165" cy="132" r="13" fill="#2452a0"/><text x="71" y="106" font-size="21">Drone (0, 0)</text>
+<circle cx="350" cy="225" r="13" fill="#27824a"/>
+<path d="M183 132H350V205" stroke="#27824a" stroke-width="3" stroke-dasharray="6 5" fill="none" marker-end="url(#seta)"/>
+<text x="268" y="283" font-size="20">Destino (1,0; -1,5)</text>
+<text x="508" y="65" font-size="25" font-weight="bold">erro = desejado − atual</text>
+<text x="508" y="116" font-size="22">Erro de x positivo → vx positivo.</text>
+<text x="508" y="157" font-size="22">Erro de y negativo → vy negativo.</text>
+<text x="508" y="207" font-size="22">Perto do destino, reduza a velocidade.</text>
+<text x="508" y="254" font-size="17">Esquema horizontal. z representa a altura.</text>
+</g></svg>

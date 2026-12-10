@@ -30,6 +30,15 @@ def direcao_para(celula, destino, saidas):
     # nenhuma saída livre levar até lá.
     # Exemplo: direcao_para((0, 1), (0, 0), ["N", "S"]) devolve "S".
     # TODO: percorra as saídas e compare vizinha(celula, direcao) com destino.
+     # Entrada: cÃ©lula atual (x, y), cÃ©lula de destino (x, y) e lista
+    # de direÃ§Ãµes livres, com valores "N", "L", "S" ou "O".
+    # SaÃ­da: a direÃ§Ã£o que leva ao destino em um passo, ou None se
+    # nenhuma saÃ­da livre levar atÃ© lÃ¡.
+    # Exemplo: direcao_para((0, 1), (0, 0), ["N", "S"]) devolve "S".
+    
+    for direcao in saidas:
+        if vizinha(celula, direcao) == destino:
+            return direcao
     return None
 
 
@@ -39,7 +48,11 @@ def precisa_inspecionar(estacao, inspecionadas):
     # Saída: True se a estação atual existe e precisa ser inspecionada.
     # Devolva False se não há estação ou se a inspeção já aconteceu.
     # TODO: verifique a estação e consulte a lista de inspeções.
-    return False
+    #Entrada: identificador da estaÃ§Ã£o atual ("A", "B" ou None) e
+    # lista de estaÃ§Ãµes jÃ¡ inspecionadas.
+    # SaÃ­da: True se a estaÃ§Ã£o atual existe e precisa ser inspecionada.
+    # Devolva False se nÃ£o hÃ¡ estaÃ§Ã£o ou se a inspeÃ§Ã£o jÃ¡ aconteceu.
+    return estacao is not None and estacao not in inspecionadas
 
 
 def deve_voltar_a_base(inspecionadas):
@@ -47,7 +60,7 @@ def deve_voltar_a_base(inspecionadas):
     # Saída: True se A e B já foram inspecionadas. Caso contrário, False.
     # Exemplo: deve_voltar_a_base(["B", "A"]) devolve True.
     # TODO: verifique se as duas estações aparecem na lista.
-    return False
+    return "A" in inspecionadas and "B" in inspecionadas
 
 
 # ================================================================

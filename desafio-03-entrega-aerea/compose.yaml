@@ -1,0 +1,12 @@
+name: desafio-entrega
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    ports:
+      - "127.0.0.1:6082:6080"
+    volumes:
+      - .:/atividade
+    shm_size: 1gb
+    init: true

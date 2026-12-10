@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">As etapas da entrega aérea</title>
+<desc id="descricao">Vista lateral esquemática. O drone sobe até 1,20 m, vai ao destino, paira por dois segundos e desce na área de entrega.</desc>
+<defs><marker id="seta" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="#2452a0"/></marker></defs>
+<rect width="940" height="330" rx="14" fill="#f3f6fa"/>
+<g font-family="system-ui,sans-serif" fill="#18324f">
+<path d="M55 278H880" stroke="#a2b3c6" stroke-width="3"/>
+<path d="M160 260V121 M180 105H728 M760 125V256" stroke="#2452a0" stroke-width="4" fill="none" marker-end="url(#seta)"/>
+<path d="M70 105H870" stroke="#bacbe0" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="110" y="273" width="100" height="10" fill="#2452a0"/><rect x="703" y="273" width="115" height="10" fill="#27824a"/>
+<g stroke="#18324f" stroke-width="3"><path d="M120 81L160 103L200 81M120 103L160 81L200 103" fill="none"/><ellipse cx="120" cy="81" rx="20" ry="6" fill="#d8e7f9"/><ellipse cx="200" cy="81" rx="20" ry="6" fill="#d8e7f9"/><ellipse cx="120" cy="103" rx="20" ry="6" fill="#d8e7f9"/><ellipse cx="200" cy="103" rx="20" ry="6" fill="#d8e7f9"/></g>
+<text x="48" y="42" font-size="20">Altura de voo</text><text x="48" y="67" font-size="20">1,20 m</text>
+<text x="35" y="202" font-size="22">1. Decolar</text>
+<text x="420" y="69" font-size="22" text-anchor="middle">2. Navegar mantendo a altura</text>
+<text x="690" y="68" font-size="22">3. Pairar por 2 s</text>
+<text x="790" y="203" font-size="22">4. Pousar</text>
+<text x="160" y="308" font-size="20" text-anchor="middle">Base azul</text><text x="760" y="308" font-size="20" text-anchor="middle">Destino verde</text>
+</g></svg>
